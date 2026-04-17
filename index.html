@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Carga - Ponetefit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ponete-dark: #0f172a; /* Azul muy oscuro / Negro */
+            --ponete-orange: #f97316; /* Naranja Ponetefit */
+        }
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+        }
+        .ponete-header {
+            background-color: var(--ponete-dark);
+        }
+        .orange-text {
+            color: var(--ponete-orange);
+        }
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .input-focus:focus {
+            border-color: var(--ponete-orange);
+            ring-color: var(--ponete-orange);
+        }
+    </style>
+</head>
+<body class="bg-slate-100">
+
+    <!-- Navbar Estilo Ponetefit -->
+    <nav class="ponete-header py-4 px-6 shadow-xl mb-8">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-black tracking-tighter text-white uppercase">
+                ponete<span class="orange-text">fit</span>
+            </h1>
+            <div class="hidden md:block text-slate-400 text-sm font-medium">
+                Calculadora de Carga Pro
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 pb-12">
+        <!-- Main Header -->
+        <header class="mb-8">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Calcula tu RM</h2>
+            <p class="text-slate-600 font-medium">Optimiza tu entrenamiento basado en tu fuerza real.</p>
+        </header>
+
+        <!-- Calculadora Input Section -->
+        <div class="card p-6 md:p-8 mb-8 border-t-4 border-orange-500">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-3 uppercase tracking-wide">Peso levantado (kg/lbs)</label>
+                    <div class="relative">
+                        <input type="number" id="weightInput" value="25" 
+                            class="w-full p-4 bg-slate-50 border-2 border-slate-200 rounded-xl text-xl font-bold text-slate-800 focus:outline-none focus:border-orange-500 transition-all" 
+                            placeholder="0">
+                        <span class="absolute right-4 top-4 text-slate-400 font-bold">KG</span>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-3 uppercase tracking-wide">Repeticiones</label>
+                    <div class="relative">
+                        <input type="number" id="repsInput" value="10" 
+                            class="w-full p-4 bg-slate-50 border-2 border-slate-200 rounded-xl text-xl font-bold text-slate-800 focus:outline-none focus:border-orange-500 transition-all" 
+                            placeholder="0">
+                        <span class="absolute right-4 top-4 text-slate-400 font-bold">REPS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 p-6 bg-slate-900 rounded-2xl text-center shadow-inner relative overflow-hidden">
+                <!-- Decoración -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500 opacity-10 rounded-full -mr-16 -mt-16"></div>
+                
+                <span class="text-slate-400 font-bold uppercase tracking-[0.2em] text-xs block mb-2">Tu Máximo Estimado (1RM)</span>
+                <div class="flex items-center justify-center gap-3">
+                    <span id="oneRMResult" class="text-5xl font-black text-white">33.34</span>
+                    <span class="text-orange-500 text-2xl font-bold">kg</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Resultados -->
+        <div class="card overflow-hidden">
+            <div class="bg-slate-50 p-4 border-b border-slate-100 flex justify-between items-center">
+                <h3 class="font-bold text-slate-800">Distribución de Cargas</h3>
+                <span class="text-xs font-bold bg-orange-100 text-orange-600 px-2 py-1 rounded">BRZYCKI FORMULA</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="text-slate-400 text-[10px] uppercase tracking-widest font-black border-b border-slate-100">
+                            <th class="p-4">Reps</th>
+                            <th class="p-4">% Intensidad</th>
+                            <th class="p-4">Carga</th>
+                            <th class="p-4">Objetivo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="text-slate-700">
+                        <!-- Generado por JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Info Footer -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                <div class="text-red-500 font-bold text-xs uppercase mb-1">Fuerza</div>
+                <div class="text-slate-800 text-sm">Cargas pesadas (85-100%). Mejora el reclutamiento neural.</div>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                <div class="text-orange-500 font-bold text-xs uppercase mb-1">Hipertrofia</div>
+                <div class="text-slate-800 text-sm">Rango óptimo (70-85%) para el crecimiento muscular.</div>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                <div class="text-blue-500 font-bold text-xs uppercase mb-1">Resistencia</div>
+                <div class="text-slate-800 text-sm">Altas repeticiones (< 70%) para fatiga metabólica.</div>
+            </div>
+        </div>
+
+        <footer class="mt-12 text-center">
+            <p class="text-slate-400 text-xs font-medium uppercase tracking-widest">
+                &copy; 2024 PONETE<span class="text-slate-500">FIT</span> - Tu guía de carga inteligente
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        const weightInput = document.getElementById('weightInput');
+        const repsInput = document.getElementById('repsInput');
+        const oneRMResult = document.getElementById('oneRMResult');
+        const tableBody = document.getElementById('tableBody');
+
+        const percentages = [
+            { reps: 2, pct: 0.95, zone: "FUERZA PURA", color: "bg-red-50 text-red-700" },
+            { reps: 4, pct: 0.90, zone: "FUERZA PURA", color: "bg-red-50 text-red-700" },
+            { reps: 6, pct: 0.85, zone: "FUERZA / HIPER", color: "bg-orange-50 text-orange-700" },
+            { reps: 8, pct: 0.80, zone: "HIPERTROFIA", color: "bg-orange-50 text-orange-700" },
+            { reps: 10, pct: 0.75, zone: "HIPERTROFIA", color: "bg-orange-50 text-orange-700" },
+            { reps: 12, pct: 0.70, zone: "HIPERTROFIA", color: "bg-orange-50 text-orange-700" },
+            { reps: 15, pct: 0.65, zone: "RESISTENCIA", color: "bg-blue-50 text-blue-700" },
+            { reps: 18, pct: 0.60, zone: "RESISTENCIA", color: "bg-blue-50 text-blue-700" },
+            { reps: 20, pct: 0.55, zone: "RESISTENCIA", color: "bg-blue-50 text-blue-700" }
+        ];
+
+        function calculate() {
+            const w = parseFloat(weightInput.value) || 0;
+            const r = parseFloat(repsInput.value) || 0;
+
+            if (w <= 0 || r <= 0) {
+                oneRMResult.innerText = "0.00";
+                return;
+            }
+
+            // Usando la lógica del documento: Peso * (1 + (Reps / 30))
+            const oneRM = w * (1 + (r / 30));
+            
+            oneRMResult.innerText = oneRM.toFixed(2);
+            updateTable(oneRM);
+        }
+
+        function updateTable(oneRM) {
+            tableBody.innerHTML = "";
+            percentages.forEach(item => {
+                const load = (oneRM * item.pct).toFixed(2);
+                const row = document.createElement('tr');
+                row.className = "border-b border-slate-50 hover:bg-slate-50 transition-colors";
+                row.innerHTML = `
+                    <td class="p-4 font-bold text-slate-800">${item.reps}</td>
+                    <td class="p-4 text-slate-500 font-medium">${(item.pct * 100)}%</td>
+                    <td class="p-4 font-black text-slate-900 text-lg">${load} <span class="text-[10px] text-slate-400">kg</span></td>
+                    <td class="p-4">
+                        <span class="px-3 py-1 rounded-full text-[10px] font-black tracking-tight ${item.color}">
+                            ${item.zone}
+                        </span>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        weightInput.addEventListener('input', calculate);
+        repsInput.addEventListener('input', calculate);
+
+        // Inicialización
+        calculate();
+    </script>
+</body>
+</html>
